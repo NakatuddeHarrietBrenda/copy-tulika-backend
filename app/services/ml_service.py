@@ -28,6 +28,8 @@ df = df.merge(packages,  on="package_id",  how="left")
 df = df.merge(payments,  on="booking_id",  how="left")
 df = df.merge(reviews,   on=["customer_id", "package_id"], how="left", suffixes=('', '_review'))
 
+
+
 # ============ DATA PREPROCESSING ============
 if "price" in df.columns:
     df["price"] = pd.to_numeric(df["price"], errors='coerce').fillna(0)
